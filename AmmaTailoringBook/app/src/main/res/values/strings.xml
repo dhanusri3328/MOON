@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Amma Tailoring Book</string>
+    <string name="dashboard">Dashboard / முகப்பு</string>
+    <string name="add_customer">Add Customer / புதிய வாடிக்கையாளர்</string>
+    <string name="customers">Customers / வாடிக்கையாளர்கள்</string>
+    <string name="payments">Payments / கட்டணம்</string>
+    <string name="reports">Reports / அறிக்கை</string>
+    <string name="backup">Backup &amp; Restore / சேமிப்பு</string>
+    <string name="settings">Settings / அமைப்புகள்</string>
+</resources>

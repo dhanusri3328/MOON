@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brown">#6D4C41</color>
+    <color name="dark_brown">#4E342E</color>
+    <color name="cream">#FFF8E1</color>
+    <color name="white">#FFFFFF</color>
+    <color name="dark_green">#123F32</color>
+    <color name="forest_green">#1B5E20</color>
+    <color name="light_green">#CDE2D3</color>
+    <color name="gold">#D4AF37</color>
+</resources>

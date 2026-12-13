@@ -1,0 +1,13 @@
+# Android build artifacts
+.gradle/
+**/build/
+**/local.properties
+
+# Signing material - never commit
+*.jks
+*.keystore
+
+# IDE settings
+.idea/
+.vscode/
+*.iml
