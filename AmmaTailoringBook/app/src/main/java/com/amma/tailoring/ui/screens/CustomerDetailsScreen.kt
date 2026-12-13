@@ -20,8 +20,16 @@ fun CustomerDetailsScreen(customerId: String, onBack: () -> Unit, onPayment: (St
     Scaffold(topBar = { TopAppBar(title = { Text("Customer Details") }, navigationIcon = { TextButton(onClick = onBack) { Text("Back") } }) }) { padding ->
         customer?.let { c -> Column(Modifier.padding(padding).padding(16.dp), Arrangement.spacedBy(12.dp)) {
             Text(c.name, style = MaterialTheme.typography.headlineSmall)
-            Text("ID: ${c.customerId}  •  Phone: ${c.phone}")
+            Text("ID: ${c.customerId}")
             Text("Clothes: ${c.clothesCount}")
+            val garmentCounts = listOf(
+                "Saree" to c.sareeCount,
+                "Jacket" to c.jacketCount,
+                "Lining jacket" to c.liningJacketCount,
+                "Pavadai" to c.pavadaiCount,
+                "Nighty" to c.nightyCount
+            ).filter { it.second > 0 }
+            if (garmentCounts.isNotEmpty()) Text(garmentCounts.joinToString(" • ") { "${it.first}: ${it.second}" })
             Text("Delivery: ${DateUtils.formatDate(c.deliveryDateMillis)}")
             if (c.notes.isNotBlank()) Text("Notes: ${c.notes}")
             DashboardCard("Total", CurrencyUtils.format(c.totalAmount))

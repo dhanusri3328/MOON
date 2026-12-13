@@ -7,6 +7,8 @@ import com.amma.tailoring.data.database.AppDatabase
 import com.amma.tailoring.data.entity.Customer
 import com.amma.tailoring.data.entity.Payment
 import com.amma.tailoring.utils.DateUtils
+import com.amma.tailoring.utils.DailyReport
+import com.amma.tailoring.utils.ReportUtils
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -20,7 +22,8 @@ import java.util.Calendar
     val orderValue: Double = 0.0,
     val collected: Double = 0.0,
     val pending: Double = 0.0,
-    val payments: List<Payment> = emptyList()
+    val payments: List<Payment> = emptyList(),
+    val dailyReports: List<DailyReport> = emptyList()
 )
 
 class ReportsViewModel(application: Application) : AndroidViewModel(application) {
@@ -35,7 +38,8 @@ class ReportsViewModel(application: Application) : AndroidViewModel(application)
         val orderValue = monthCustomers.sumOf { it.totalAmount }
         val collected = monthPayments.sumOf { it.amount }
         ReportState(monthCustomers.size, monthCustomers.sumOf { it.clothesCount }, orderValue,
-            collected, monthCustomers.sumOf { (it.totalAmount - it.amountPaid).coerceAtLeast(0.0) }, monthPayments)
+            collected, monthCustomers.sumOf { (it.totalAmount - it.amountPaid).coerceAtLeast(0.0) },
+            monthPayments, ReportUtils.dailyBreakdown(customers, payments, y, m))
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ReportState())
 
     fun previousMonth() {

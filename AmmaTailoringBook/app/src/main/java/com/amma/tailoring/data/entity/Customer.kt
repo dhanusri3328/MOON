@@ -13,5 +13,10 @@ data class Customer(
     val amountPaid: Double,
     val deliveryDateMillis: Long,
     val notes: String = "",
-    val createdAtMillis: Long = System.currentTimeMillis()
+    val createdAtMillis: Long = System.currentTimeMillis(),
+    val sareeCount: Int = 0,
+    val jacketCount: Int = 0,
+    val liningJacketCount: Int = 0,
+    val pavadaiCount: Int = 0,
+    val nightyCount: Int = 0
 )

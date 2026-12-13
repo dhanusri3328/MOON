@@ -20,7 +20,9 @@ The APK must be attached to each published GitHub Release with the filename `Amm
 ## Features
 
 - Customer registration, editing, searching, details, and deletion
-- Clothes count, tailoring amount, advance payment, delivery date, and notes
+- Saree, jacket, lining jacket, pavadai, and nighty quantities with plus/minus controls
+- Editable per-garment prices in Settings with automatic order total calculation
+- Advance payment, calendar-selected delivery date, and notes
 - Multiple payments with payment date and history
 - Automatic remaining balance: `total amount - total paid`
 - Dashboard for customers, clothes, orders, receipts, pending balance, today's collection, and monthly income
@@ -136,7 +138,7 @@ Create the keystore encoding locally:
 
 Copy the output into `ANDROID_KEYSTORE_BASE64` only. Do not paste a keystore or password into source files.
 
-Publishing a release with tag `v1.0.1` will produce a downloadable asset named `Amma-Tailoring-Book.apk`.
+Publishing a release with tag `v1.1.0` will produce a downloadable asset named `Amma-Tailoring-Book.apk`.
 
 ## Release Process
 
